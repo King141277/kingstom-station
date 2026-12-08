@@ -60,14 +60,21 @@ box-shadow:
 }
 h2{color:#d6ad55}
 button{
-background:#d6ad55;
+background:linear-gradient(135deg,#ffe6a0,#d6ad55,#a87920);
 color:#090909;
-border:0;
+border:1px solid #ffe6a0;
 border-radius:10px;
 padding:14px;
 font-weight:bold;
 width:100%;
 font-size:16px;
+box-shadow:0 0 8px rgba(214,173,85,0.4);
+transition:all 0.3s ease;
+}
+
+button:active{
+transform:scale(0.97);
+box-shadow:0 0 20px #d6ad55;
 }
 select{
 width:100%;
