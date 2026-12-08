@@ -160,6 +160,16 @@ const marker = L.marker([
 );
 
       stations.push(marker);
+      const prix = Number(station[carburantChoisi]).toFixed(3);
+
+const item = document.createElement("div");
+item.className = "station-item";
+item.innerHTML =
+  "<strong>" + station.ville + "</strong><br>" +
+  station.adresse + "<br>" +
+  "<b>" + prix + " €/L</b>";
+
+liste.appendChild(item);
     });
 
     if (stations.length > 0) {
