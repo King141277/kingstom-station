@@ -162,6 +162,10 @@ const marker = L.marker([
 
 const item = document.createElement("div");
 item.className = "station-item";
+if (liste.children.length === 0) {
+  item.style.border = "2px solid #d6ad55";
+  item.style.background = "#29200f";
+}
 item.innerHTML =
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
