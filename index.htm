@@ -167,9 +167,8 @@ if (liste.children.length === 0) {
   item.style.background = "#29200f";
 }
 item.innerHTML =
+  (liste.children.length === 0 ? "👑 <strong>MOINS CHÈRE</strong><br>" : "") +
   "<strong>" + station.ville + "</strong><br>" +
-  station.adresse + "<br>" +
-  "<b>" + prix + " €/L</b>";
 
 liste.appendChild(item);
     });
