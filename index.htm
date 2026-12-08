@@ -189,7 +189,8 @@ item.innerHTML =
   (liste.children.length === 0 ? "👑 <strong>MOINS CHÈRE</strong><br>" : "") +
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
-  "<b>" + prix + " €/L</b><br><br>";
+  "<b>" + prix + " €/L</b><br>" +
+"📍 " + distance + " km de toi<br><br>";
 
 const boutonGPS = document.createElement("button");
 boutonGPS.textContent = "🧭 M'Y GUIDER";
