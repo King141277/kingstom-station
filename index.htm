@@ -114,7 +114,10 @@ async function chargerStations(lat, lon) {
     stations.forEach(marker => map.removeLayer(marker));
     stations = [];
 
-    donnees.results.forEach(station => {
+    donnees.results
+.filter(station => station[carburantChoisi] != null)
+.sort((a, b) => Number(a[carburantChoisi]) - Number(b[carburantChoisi]))
+.forEach(station => {
       if (!station.geom || station.geom.lat == null || station.geom.lon == null) return;
 
 const marker = L.marker([
