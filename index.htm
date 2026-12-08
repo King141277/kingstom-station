@@ -143,9 +143,7 @@ const marker = L.marker([
   station.geom.lon
 ]).addTo(map);
 
-      const prix = station.gazole_prix == null
-        ? "Prix indisponible"
-        : Number(station.gazole_prix).toLocaleString("fr-FR") + " €/L";
+      
 
       marker.bindPopup(
   "<b>⛽ Station-service</b><br>" +
