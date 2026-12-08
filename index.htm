@@ -165,6 +165,7 @@ navigator.geolocation.getCurrentPosition(position=>{
 
 const lat=position.coords.latitude;
 const lon=position.coords.longitude;
+dernierePosition = {lat: lat, lon: lon};
 
 if(!map){
 map=L.map('map').setView([lat,lon],14);
