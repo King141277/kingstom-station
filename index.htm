@@ -95,6 +95,7 @@ margin-top:15px;
 let map;
 let stations = [];
 let carburantChoisi = "gazole_prix";
+let dernierePosition = null;
 
 async function chargerStations(lat, lon) {
   const params = new URLSearchParams({
