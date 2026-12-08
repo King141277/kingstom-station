@@ -129,6 +129,8 @@ async function chargerStations(lat, lon) {
 
     stations.forEach(marker => map.removeLayer(marker));
     stations = [];
+    const liste = document.getElementById("liste-stations");
+liste.innerHTML = "";
 
     donnees.results
 .filter(station => station[carburantChoisi] != null)
