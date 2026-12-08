@@ -318,46 +318,47 @@ liste.appendChild(item);
 
 function localiser(){
 
-if(!navigator.geolocation){
-alert("Géolocalisation non disponible");
-return;
-}
+  if(!navigator.geolocation){
+    alert("Géolocalisation non disponible");
+    return;
+  }
 
-navigator.geolocation.getCurrentPosition(position=>{
+  navigator.geolocation.getCurrentPosition(position=>{
 
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
-dernierePosition = {lat: lat, lon: lon};
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    dernierePosition = {lat: lat, lon: lon};
 
-if(!map){
-map=L.map('map').setView([lat,lon],14);
+    if(!map){
+      map = L.map('map').setView([lat,lon],14);
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-attribution:'© OpenStreetMap'
-}).addTo(map);
-}
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+        attribution:'© OpenStreetMap'
+      }).addTo(map);
+    }
 
-map.setView([lat,lon],14);
-chargerStations(lat, lon);
+    map.setView([lat,lon],14);
 
-marqueurVoiture = L.marker([lat,lon], {
-  icon: L.divIcon({
-    html: '<div id="voitureGPS" style="font-size:30px;transform:rotate(' + angleVoiture + 'deg);">🚗</div>',
-    className: 'voiture-marker',
-    iconSize: [35, 35],
-    iconAnchor: [17, 17]
-  })
-}).addTo(map);
+    if(marqueurVoiture){
+      map.removeLayer(marqueurVoiture);
+    }
 
-marqueurVoiture.bindPopup("Tu es ici").openPopup();
+    marqueurVoiture = L.marker([lat,lon], {
+      icon: L.divIcon({
+        html: '<div style="font-size:30px;transform:rotate(' + angleVoiture + 'deg);">🚗</div>',
+        className: 'voiture-marker',
+        iconSize: [35, 35],
+        iconAnchor: [17, 17]
+      })
+    }).addTo(map);
 
-L.marker([lat,lon], {icon: voitureRouge})
-  .addTo(map)
-  .bindPopup("Tu es ici")
-  },()=>alert("Autorise la localisation dans Safari"));
-  .openPopup();
+    marqueurVoiture.bindPopup("Tu es ici").openPopup();
 
-},()=>alert("Autorise la localisation dans Safari"));
+    chargerStations(lat,lon);
+
+  },()=>{
+    alert("Autorise la localisation dans Safari");
+  });
 
 }
 </script>
