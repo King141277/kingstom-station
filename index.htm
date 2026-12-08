@@ -169,6 +169,8 @@ if (liste.children.length === 0) {
 item.innerHTML =
   (liste.children.length === 0 ? "👑 <strong>MOINS CHÈRE</strong><br>" : "") +
   "<strong>" + station.ville + "</strong><br>" +
+  station.adresse + "<br>" +
+  "<b>" + prix + " €/L</b>";
 
 liste.appendChild(item);
     });
