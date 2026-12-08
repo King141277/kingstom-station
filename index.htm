@@ -170,11 +170,17 @@ item.innerHTML =
   (liste.children.length === 0 ? "👑 <strong>MOINS CHÈRE</strong><br>" : "") +
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
-  "<b>" + prix + " €/L</b><br><br>" +
-  "<button onclick=\"window.open('https://maps.apple.com/?daddr=" +
-  station.geom.lat + "," + station.geom.lon +
-  "&dirflg=d','_blank')\">🧭 M'Y GUIDER</button>";
+  "<b>" + prix + " €/L</b><br><br>";
 
+const boutonGPS = document.createElement("button");
+boutonGPS.textContent = "🧭 M'Y GUIDER";
+
+boutonGPS.onclick = function() {
+  const destination = station.geom.lat + "," + station.geom.lon;
+  window.location.href = "https://maps.apple.com/?daddr=" + destination + "&dirflg=d";
+};
+
+item.appendChild(boutonGPS);
 liste.appendChild(item);
     });
 
