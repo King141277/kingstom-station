@@ -93,6 +93,21 @@ margin-top:15px;
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let map;
+let stations = [];
+
+async function chargerStations(lat, lon) {
+  const url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=100";
+
+  try {
+    const reponse = await fetch(url);
+    const donnees = await reponse.json();
+
+    console.log("Stations récupérées :", donnees.results);
+    alert("Données reçues : " + donnees.results.length + " stations. Prochaine étape : filtrer autour de toi.");
+  } catch (erreur) {
+    alert("Impossible de récupérer les stations pour le moment.");
+  }
+}
 
 function localiser(){
 
