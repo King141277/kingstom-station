@@ -130,6 +130,28 @@ let map;
 let stations = [];
 let carburantChoisi = "gazole_prix";
 let dernierePosition = null;
+document.getElementById("litres").addEventListener("input", calculerEconomies);
+
+function calculerEconomies() {
+  const stationsAvecPrix = stations
+    .map(marker => marker.options.prix)
+    .filter(prix => prix != null);
+
+  const litres = Number(document.getElementById("litres").value);
+  const resultat = document.getElementById("economie");
+
+  if (stationsAvecPrix.length < 2 || litres <= 0) {
+    resultat.textContent = "Économies : 0 €";
+    return;
+  }
+
+  const prixMin = Math.min(...stationsAvecPrix);
+  const prixMax = Math.max(...stationsAvecPrix);
+
+  const economie = (prixMax - prixMin) * litres;
+
+  resultat.textContent = "Économie possible : " + economie.toFixed(2) + " €";
+}
 function calculerDistance(lat1, lon1, lat2, lon2) {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
