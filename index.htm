@@ -338,10 +338,17 @@ attribution:'© OpenStreetMap'
 map.setView([lat,lon],14);
 chargerStations(lat, lon);
 
-L.marker([lat,lon])
-.addTo(map)
-.bindPopup("Tu es ici")
-.openPopup();
+const voitureRouge = L.divIcon({
+  html: '<div style="font-size:30px;">🚗</div>',
+  className: 'voiture-marker',
+  iconSize: [35, 35],
+  iconAnchor: [17, 17]
+});
+
+L.marker([lat,lon], {icon: voitureRouge})
+  .addTo(map)
+  .bindPopup("Tu es ici")
+  .openPopup();
 
 },()=>alert("Autorise la localisation dans Safari"));
 
