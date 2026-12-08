@@ -103,9 +103,9 @@ async function chargerStations(lat, lon) {
     const donnees = await reponse.json();
 
     console.log("Stations récupérées :", donnees.results);
-    alert("Données reçues : " + donnees.results.length + " stations. Prochaine étape : filtrer autour de toi.");
+    alert("Connexion réussie : " + donnees.results.length + " stations reçues !");
   } catch (erreur) {
-    alert("Impossible de récupérer les stations pour le moment.");
+    alert("Impossible de récupérer les stations.");
   }
 }
 
