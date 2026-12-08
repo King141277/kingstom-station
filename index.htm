@@ -96,16 +96,53 @@ let map;
 let stations = [];
 
 async function chargerStations(lat, lon) {
-  const url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=100";
+  const params = new URLSearchParams({
+    limit: "100",
+    where: `within_distance(geom, geom'POINT(${lon} ${lat})', 15 km)`
+  });
+
+  const url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?" + params;
 
   try {
     const reponse = await fetch(url);
+
+    if (!reponse.ok) {
+      throw new Error("Erreur API");
+    }
+
     const donnees = await reponse.json();
 
-    console.log("Stations récupérées :", donnees.results);
-    alert("Connexion réussie : " + donnees.results.length + " stations reçues !");
+    stations.forEach(marker => map.removeLayer(marker));
+    stations = [];
+
+    donnees.results.forEach(station => {
+      if (!station.geom || station.geom.lat == null || station.geom.lon == null) {
+        return;
+      }
+
+      const marker = L.marker([
+        station.geom.lat,
+        station.geom.lon
+      ]).addTo(map);
+
+      const prix = station.gazole_prix == null
+        ? "Non disponible"
+        : Number(station.gazole_prix).toFixed(3) + " €/L";
+
+      marker.bindPopup(
+        "<b>" + station.ville + "</b><br>" +
+        station.adresse + "<br>" +
+        "Gazole : " + prix
+      );
+
+      stations.push(marker);
+    });
+
+    alert(stations.length + " stations trouvées dans un rayon de 15 km !");
+
   } catch (erreur) {
-    alert("Impossible de récupérer les stations.");
+    alert("Impossible de charger les stations. Réessaie.");
+    console.error(erreur);
   }
 }
 
