@@ -134,10 +134,12 @@ function calculerDistance(lat1, lon1, lat2, lon2) {
 }
 
 async function chargerStations(lat, lon) {
-  const params = new URLSearchParams({
-    limit: "100",
-    within_distance(geom, geom'POINT(${lon} ${lat})', ${document.getElementById("rayon").value} km)
-  });
+  const rayon = document.getElementById("rayon").value;
+
+const params = new URLSearchParams({
+  limit: "100",
+  where: `within_distance(geom, geom'POINT(${lon} ${lat})', ${rayon} km)`
+});
 
   const url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?" + params;
 
