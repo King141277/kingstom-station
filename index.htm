@@ -354,6 +354,7 @@ marqueurVoiture.bindPopup("Tu es ici");
 L.marker([lat,lon], {icon: voitureRouge})
   .addTo(map)
   .bindPopup("Tu es ici")
+  },()=>alert("Autorise la localisation dans Safari"));
   .openPopup();
 
 },()=>alert("Autorise la localisation dans Safari"));
