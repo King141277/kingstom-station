@@ -108,11 +108,22 @@ margin:10px 0;
 #splash img{
   width:85%;
   max-width:350px;
-  filter:
-    drop-shadow(0 0 8px #d6ad55)
-    drop-shadow(0 0 20px #ffd978)
-    drop-shadow(0 0 35px #d6ad55);
-  animation: lumiere 2s ease-in-out infinite alternate;
+  animation: lumiere 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes lumiere{
+  from{
+    filter:
+      drop-shadow(0 0 15px #ffd978)
+      drop-shadow(0 0 30px #d6ad55)
+      drop-shadow(0 0 50px #d6ad55);
+  }
+  to{
+    filter:
+      drop-shadow(0 0 30px #fff0a0)
+      drop-shadow(0 0 60px #ffd978)
+      drop-shadow(0 0 90px #d6ad55);
+  }
 }
 
 @keyframes lumiere{
