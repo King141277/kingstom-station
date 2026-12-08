@@ -113,12 +113,12 @@ async function chargerStations(lat, lon) {
     stations = [];
 
     donnees.results.forEach(station => {
-      if (!station.geom || station.geom.length < 2) return;
+      if (!station.geom || station.geom.lat == null || station.geom.lon == null) return;
 
-      const marker = L.marker([
-        station.geom[0],
-        station.geom[1]
-      ]).addTo(map);
+const marker = L.marker([
+  station.geom.lat,
+  station.geom.lon
+]).addTo(map);
 
       const prix = station.gazole_prix == null
         ? "Prix indisponible"
