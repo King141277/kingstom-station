@@ -191,21 +191,25 @@ const tempsTrajet = Math.max(2, Math.round(Number(distance) * 2));
 
 const item = document.createElement("div");
 item.className = "station-item";
-(liste.children.length === 0 ? "🥇 <strong>1ÈRE MOINS CHÈRE</strong><br>" :
- liste.children.length === 1 ? "🥈 <strong>2ÈME MOINS CHÈRE</strong><br>" :
- liste.children.length === 2 ? "🥉 <strong>3ÈME MOINS CHÈRE</strong><br>" : "") +
 
+const classement = liste.children.length;
 
+if (classement < 3) {
   item.style.border = "2px solid #d6ad55";
   item.style.background = "#29200f";
 }
+
+const medaille = classement === 0 ? "🥇 1ÈRE MOINS CHÈRE" :
+                 classement === 1 ? "🥈 2ÈME MOINS CHÈRE" :
+                 classement === 2 ? "🥉 3ÈME MOINS CHÈRE" : "";
+
 item.innerHTML =
-  (liste.children.length === 0 ? "👑 <strong>MOINS CHÈRE</strong><br>" : "") +
+  (medaille ? "<strong>" + medaille + "</strong><br><br>" : "") +
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
   "<b>" + prix + " €/L</b><br>" +
-"📍 " + distance + " km de toi<br>" +
-"⏱️ Environ " + tempsTrajet + " min en voiture<br><br>";
+  "📍 " + distance + " km de toi<br>" +
+  "⏱️ Environ " + tempsTrajet + " min en voiture<br><br>";
 
 const boutonGPS = document.createElement("button");
 boutonGPS.textContent = "🧭 M'Y GUIDER";
