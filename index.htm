@@ -172,6 +172,12 @@ const marker = L.marker([
 
       stations.push(marker);
       const prix = Number(station[carburantChoisi]).toFixed(3);
+      const distance = calculerDistance(
+  dernierePosition.lat,
+  dernierePosition.lon,
+  station.geom.lat,
+  station.geom.lon
+).toFixed(1);
 
 const item = document.createElement("div");
 item.className = "station-item";
