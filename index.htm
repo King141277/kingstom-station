@@ -93,6 +93,34 @@ border:1px solid #d6ad55;
 border-radius:9px;
 margin:10px 0;
 }
+#splash{
+  position:fixed;
+  inset:0;
+  background:#090909;
+  z-index:99999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:disparition 3s forwards;
+}
+
+#splash img{
+  width:85%;
+  max-width:350px;
+  filter:drop-shadow(0 0 15px #d6ad55);
+}
+
+#splash p{
+  color:#d6ad55;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+@keyframes disparition{
+  0%,70%{opacity:1}
+  100%{opacity:0;visibility:hidden}
+}
 </style>
 </head>
 
