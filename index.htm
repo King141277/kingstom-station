@@ -178,6 +178,7 @@ const marker = L.marker([
   station.geom.lat,
   station.geom.lon
 ).toFixed(1);
+const tempsTrajet = Math.max(2, Math.round(Number(distance) * 2));
 
 const item = document.createElement("div");
 item.className = "station-item";
