@@ -137,6 +137,10 @@ async function chargerStations(lat, lon) {
 
       stations.push(marker);
     });
+    if (stations.length > 0) {
+  const groupe = L.featureGroup(stations);
+  map.fitBounds(groupe.getBounds().pad(0.15));
+}
 
     alert(stations.length + " stations trouvées dans un rayon de 15 km !");
 
