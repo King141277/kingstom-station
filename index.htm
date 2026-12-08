@@ -62,7 +62,7 @@ margin:10px 0;
 <div class="card">
 <h2>⛽ Trouve ton carburant</h2>
 
-<select id="carburant" onchange="carburantChoisi=this.value">
+<select id="carburant" onchange="carburantChoisi=this.value; if(dernierePosition) chargerStations(dernierePosition.lat, dernierePosition.lon)">
 <option value="gazole_prix">Gazole</option>
 <option value="e10_prix">SP95-E10</option>
 <option value="sp98_prix">SP98</option>
