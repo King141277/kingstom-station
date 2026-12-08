@@ -349,7 +349,7 @@ marqueurVoiture = L.marker([lat,lon], {
   })
 }).addTo(map);
 
-marqueurVoiture.bindPopup("Tu es ici");
+marqueurVoiture.bindPopup("Tu es ici").openPopup();
 
 L.marker([lat,lon], {icon: voitureRouge})
   .addTo(map)
