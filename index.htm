@@ -197,6 +197,7 @@ const marker = L.marker([
   station.geom.lat,
   station.geom.lon
 ]).addTo(map);
+marker.options.prix = Number(station[carburantChoisi]);
 
       
 
