@@ -314,10 +314,17 @@ const marker = L.marker(
   [station.geom.lat, station.geom.lon],
   {
     icon: L.divIcon({
-  html: '<div style="font-size:30px;filter:drop-shadow(0 0 5px red);">🛢️</div>',
+  html: `<svg width="40" height="45" viewBox="0 0 40 45">
+    <rect x="7" y="5" width="21" height="34" rx="3" fill="#e60000" stroke="white" stroke-width="1.5"/>
+    <rect x="11" y="9" width="13" height="10" rx="1" fill="white"/>
+    <rect x="12" y="23" width="11" height="12" rx="1" fill="#990000"/>
+    <path d="M28 12 Q37 12 35 25 L35 32 Q35 36 31 34 L29 28" fill="none" stroke="#e60000" stroke-width="3" stroke-linecap="round"/>
+    <path d="M33 10 L37 14 L34 17" fill="none" stroke="#e60000" stroke-width="2.5"/>
+    <circle cx="17.5" cy="40" r="2" fill="#ffd978"/>
+  </svg>`,
   className: 'pompe-marker',
-  iconSize: [40, 40],
-  iconAnchor: [20, 20]
+  iconSize: [40, 45],
+  iconAnchor: [20, 42]
 })
   }
 ).addTo(map);
