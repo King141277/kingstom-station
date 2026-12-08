@@ -105,10 +105,7 @@ async function chargerStations(lat, lon) {
 
   try {
     const reponse = await fetch(url);
-
-    if (!reponse.ok) {
-      throw new Error("Erreur API");
-    }
+    if (!reponse.ok) throw new Error("Erreur API");
 
     const donnees = await reponse.json();
 
@@ -116,37 +113,37 @@ async function chargerStations(lat, lon) {
     stations = [];
 
     donnees.results.forEach(station => {
-      if (!station.geom || station.geom.lat == null || station.geom.lon == null) {
-        return;
-      }
+      if (!station.geom || station.geom.length < 2) return;
 
       const marker = L.marker([
-        station.geom.lat,
-        station.geom.lon
+        station.geom[0],
+        station.geom[1]
       ]).addTo(map);
 
       const prix = station.gazole_prix == null
-        ? "Non disponible"
-        : Number(station.gazole_prix).toFixed(3) + " €/L";
+        ? "Prix indisponible"
+        : Number(station.gazole_prix).toLocaleString("fr-FR") + " €/L";
 
-      marker.bindPopup(
-        "<b>" + station.ville + "</b><br>" +
-        station.adresse + "<br>" +
-        "Gazole : " + prix
-      );
+      marker.bindPopup(`
+        <b>${station.ville || "Station"}</b><br>
+        ${station.adresse || ""}<br>
+        <b>Gazole : ${prix}</b><br>
+        Mis à jour : ${station.gazole_maj || "Date inconnue"}
+      `);
 
       stations.push(marker);
     });
+
     if (stations.length > 0) {
-  const groupe = L.featureGroup(stations);
-  map.fitBounds(groupe.getBounds().pad(0.15));
-}
+      map.fitBounds(
+        L.featureGroup(stations).getBounds().pad(0.15)
+      );
+    }
 
-    alert(stations.length + " stations trouvées dans un rayon de 15 km !");
-
+    alert(stations.length + " stations chargées !");
   } catch (erreur) {
-    alert("Impossible de charger les stations. Réessaie.");
     console.error(erreur);
+    alert("Erreur de chargement des stations.");
   }
 }
 
