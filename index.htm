@@ -28,6 +28,18 @@ h1{
     0 0 20px #d6ad55,
     0 0 35px #b8860b;
 }
+@keyframes haloKingstom{
+  0%,100%{
+    text-shadow:0 0 5px #ffd978,0 0 10px #d6ad55,0 0 20px #d6ad55;
+  }
+  50%{
+    text-shadow:0 0 10px #fff0b0,0 0 25px #ffd978,0 0 45px #d6ad55;
+  }
+}
+
+h1{
+  animation:haloKingstom 2.5s ease-in-out infinite;
+}
 .subtitle{color:#aaa;font-size:12px}
 .card{
 background:#171717;
