@@ -124,12 +124,12 @@ async function chargerStations(lat, lon) {
         ? "Prix indisponible"
         : Number(station.gazole_prix).toLocaleString("fr-FR") + " €/L";
 
-      marker.bindPopup(`
-        <b>${station.ville || "Station"}</b><br>
-        ${station.adresse || ""}<br>
-        <b>Gazole : ${prix}</b><br>
-        Mis à jour : ${station.gazole_maj || "Date inconnue"}
-      `);
+      marker.bindPopup(
+  "<b>⛽ Station-service</b><br>" +
+  station.adresse + "<br>" +
+  station.cp + " " + station.ville + "<br>" +
+  "Gazole : " + prix
+);
 
       stations.push(marker);
     });
