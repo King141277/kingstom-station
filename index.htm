@@ -191,7 +191,11 @@ const tempsTrajet = Math.max(2, Math.round(Number(distance) * 2));
 
 const item = document.createElement("div");
 item.className = "station-item";
-if (liste.children.length === 0) {
+(liste.children.length === 0 ? "🥇 <strong>1ÈRE MOINS CHÈRE</strong><br>" :
+ liste.children.length === 1 ? "🥈 <strong>2ÈME MOINS CHÈRE</strong><br>" :
+ liste.children.length === 2 ? "🥉 <strong>3ÈME MOINS CHÈRE</strong><br>" : "") +
+
+
   item.style.border = "2px solid #d6ad55";
   item.style.background = "#29200f";
 }
