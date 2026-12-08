@@ -100,6 +100,39 @@ margin-top:15px;
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let map;
 
+function localiser(){
+
+if(!navigator.geolocation){
+alert("Géolocalisation non disponible");
+return;
+}
+
+navigator.geolocation.getCurrentPosition(position=>{
+
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+
+if(!map){
+map=L.map('map').setView([lat,lon],14);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap'
+}).addTo(map);
+}
+
+map.setView([lat,lon],14);
+
+L.marker([lat,lon])
+.addTo(map)
+.bindPopup("Tu es ici")
+.openPopup();
+
+},()=>alert("Autorise la localisation dans Safari"));
+
+}
+</script>
 </body>
 </html>
