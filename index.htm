@@ -340,12 +340,16 @@ attribution:'© OpenStreetMap'
 map.setView([lat,lon],14);
 chargerStations(lat, lon);
 
-const voitureRouge = L.divIcon({
-  html: '<div style="font-size:30px;">🚗</div>',
-  className: 'voiture-marker',
-  iconSize: [35, 35],
-  iconAnchor: [17, 17]
-});
+marqueurVoiture = L.marker([lat,lon], {
+  icon: L.divIcon({
+    html: '<div id="voitureGPS" style="font-size:30px;transform:rotate(' + angleVoiture + 'deg);">🚗</div>',
+    className: 'voiture-marker',
+    iconSize: [35, 35],
+    iconAnchor: [17, 17]
+  })
+}).addTo(map);
+
+marqueurVoiture.bindPopup("Tu es ici");
 
 L.marker([lat,lon], {icon: voitureRouge})
   .addTo(map)
